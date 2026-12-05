@@ -1,0 +1,23 @@
+{
+  "name": "codeur-offres",
+  "displayName": "Codeur Offres",
+  "version": "0.1.0",
+  "description": "Bid-or-skip triage for Codeur.com projects and a French offer draft (message, price, delay), with scam, off-platform and disguised job-post flags and commission maths. Unofficial.",
+  "author": {
+    "name": "ArvtekEarn",
+    "url": "https://github.com/ArvtekEarn"
+  },
+  "homepage": "https://github.com/ArvtekEarn/codeur-offres",
+  "repository": "https://github.com/ArvtekEarn/codeur-offres",
+  "license": "MIT",
+  "keywords": [
+    "freelance",
+    "codeur",
+    "french",
+    "proposals",
+    "bidding"
+  ],
+  "skills": [
+    "./skill/"
+  ]
+}

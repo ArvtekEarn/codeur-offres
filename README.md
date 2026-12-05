@@ -13,7 +13,8 @@ more to the point, 15 minutes of your time. Bidding on fewer, better projects wi
 
 ## Install
 - **Any agent (Claude Code, Cursor, Codex…):** `npx skills add ArvtekEarn/codeur-offres`
-- **Claude Code:** copy `skill/codeur-offres/` to `~/.claude/skills/codeur-offres/`.
+- **Claude Code plugin:** `/plugin install codeur-offres --marketplace ArvtekEarn/arvtek-skills`
+- **Claude Code (manual):** copy `skill/codeur-offres/` to `~/.claude/skills/codeur-offres/`.
 - **Claude.ai / Claude desktop:** zip `skill/codeur-offres/` and upload it under Settings → Capabilities → Skills.
 - Copy `profile.example.md` to `codeur-profile.md` in your working folder and fill it in.
 
