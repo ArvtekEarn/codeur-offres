@@ -15,7 +15,7 @@ more to the point, 15 minutes of your time. Bidding on fewer, better projects wi
 - **Any agent (Claude Code, Cursor, Codex…):** `npx skills add ArvtekEarn/codeur-offres`
 - **Claude Code plugin:** `/plugin install codeur-offres --marketplace ArvtekEarn/arvtek-skills`
 - **Claude Code (manual):** copy `skill/codeur-offres/` to `~/.claude/skills/codeur-offres/`.
-- **Claude.ai / Claude desktop:** zip `skill/codeur-offres/` and upload it under Settings → Capabilities → Skills.
+- **Claude.ai (web, desktop app; Free plan too):** download [`codeur-offres.zip`](https://github.com/ArvtekEarn/codeur-offres/releases/latest/download/codeur-offres.zip), then in Claude: Customize → Skills → **+** → Upload a skill. Code execution must be on (Settings → Capabilities). Paste your filled-in profile into the chat, or into a Project's instructions so it stays.
 - Copy `profile.example.md` to `codeur-profile.md` in your working folder and fill it in.
 
 Then: « Voici un projet Codeur, je réponds ? … »
