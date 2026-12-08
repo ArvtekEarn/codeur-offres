@@ -18,22 +18,38 @@ Look for `codeur-profile.md` in the working directory (template: `profile.exampl
 If missing, ask only for what this offer needs: their skill for this project, day rate, availability, first name.
 Never invent experience, clients, references, portfolio links or certifications the profile doesn't state.
 
-## 2. Run the checks
-Save the project page text (title, description and the lines "Budget indicatif", "Publication", "N offres",
-"Montant moyen des devis proposés", "Estimation du délai") to a temp file and run:
+## 2. Do the checks yourself
+Read the project page text (title, description and the lines "Budget indicatif", "Publication", "N offres",
+"Montant moyen des devis proposés", "Estimation du délai") and write down:
 
-```
-python3 scripts/codeur_check.py projet.txt --rate <TJM> --days <estimate> --plan 31.90/80 --skills <k1,k2,k3>
-```
-
-`--skills`: the profile's core skills as single keywords (e.g. `laravel,vue,stripe`); the score drops when none
-appears in the project.
-
-Use `--price <total>` for a fixed price instead of `--rate/--days`. Without an estimate, leave both out and give a
-low/high range in step 5, marked as your assumption. If there's no shell, do the same checks by reading the text.
-
-It prints a verdict (GO / MAYBE / SKIP, 0-100) with reasons, the project facts, what the brief is missing, alerts,
-the cost of the credit and the price maths (commission, what they receive).
+- **Project facts**: the budget band (Codeur shows fixed bands: moins de 500 €, 500 € à 1 000 €, 1 000 € à
+  10 000 €, 10 000 € et plus; or day-rate bands: moins de 200 €/jour, 200 à 500 €/jour, 500 €/jour et plus);
+  the number of offers; the average quote shown; Codeur's estimated delay; views; the publication date and time,
+  and its age in hours from now; whether the project is closed ("Fermé").
+- **Missing from the brief**: objectif / livrables (features, pages, specs, mock-ups), délai / date, techno /
+  existant (the stack or the current site), contenus fournis (texts, photos, logo, charte, data).
+- **Alerts**:
+  - hors plateforme: an email address (other than @codeur) or a phone number; WhatsApp, Telegram, Signal, Skype;
+    "en dehors de Codeur", "sans passer par Codeur", "appelez-moi au", "contactez-moi par";
+  - arnaque probable: payment by cheque or "trop-perçu à reverser"; buy equipment or software from "notre
+    fournisseur"; fees asked from the freelancer (frais d'inscription, frais de dossier, caution); payment in
+    crypto; interview only by Telegram / WhatsApp / Signal;
+  - travail non payé: a free test or mock-up before selection; pay in shares, equity, % of sales, "payé quand ça
+    marche", bénévolat, pay per lead / appointment / result, commission only; "un site comme celui-ci / clone de"
+    with no spec;
+  - poste salarié: CDI, CDD, recrutement, salaire, "X ans d'expérience", "intégré à une équipe de N personnes".
+- **Score 0-100**, to make the verdict consistent. Closed project or scam → 0, SKIP. Otherwise start at 50 and:
+  each unpaid-work risk −20; job post −30; off-platform −10 (answer on Codeur only); 40+ offers −25, 20-39 −12,
+  5 or fewer +15; published over 72 h ago −15, under 3 h ago +10; fixed budget ≤ 500 € −10; day-rate band ≤ 200 €
+  −15; fixed budget ≥ 10,000 € (not a job) +5; 3 or more items missing from the brief −10; their price more than
+  1.5 × the top of the client's band −10 (below the band: check the scope); their day rate more than 1.2 × the top
+  of the day-rate band −10; none of the profile's core skills in the project −25, two or more +10. Clamp to 0-100.
+  60+ = GO, 35-59 = MAYBE, under 35 = SKIP. Also give their price as a % of the average quote.
+- **Costs and maths**: one offer = one credit = plan price ÷ credits (Pro: 31.90 / 80 ≈ 0.40 €), plus the time to
+  write it. Price = days × day rate (or their fixed price); Codeur commission = 4 % of the price, minimum 5 € excl.
+  VAT; they receive price − commission, if the project is paid through Codeur. E.g. 6 d × 450 = 2,700.00 € HT;
+  commission 108.00 €; net 2,592.00 € HT. Without an estimate, give a low/high range in step 5, marked as your
+  assumption. Use a code tool for the sums if you have one; otherwise re-check them.
 
 ## 3. Bid or skip, first
 Give the verdict in 2-4 lines before writing anything. The score is a guide, not a rule; weigh it with the profile:
@@ -69,7 +85,7 @@ no emoji, no availability the profile doesn't confirm, no copy of the brief.
 
 ## 5. Price and delay
 - Fixed price: days × day rate, rounded; a low/high range when the scope is fuzzy, with the assumptions written.
-  Show the commission and what they receive (from the check) to the user only, not in the offer.
+  Show the commission and what they receive (from step 2) to the user only, not in the offer.
 - Position against the client's band and the average quote shown by Codeur. Far above both: either cut scope into
   a smaller first phase at a price inside the band, or skip. Far below: check the scope, don't race to the bottom.
 - Delay: working days × their availability (e.g. 6 days at 2 days/week ≈ 3 weeks). Never promise faster than the profile allows.

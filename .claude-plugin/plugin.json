@@ -1,7 +1,7 @@
 {
   "name": "codeur-offres",
   "displayName": "Codeur Offres",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Bid-or-skip triage for Codeur.com projects and a French offer draft (message, price, delay), with scam, off-platform and disguised job-post flags and commission maths. Unofficial.",
   "author": {
     "name": "ArvtekEarn",
